@@ -77,14 +77,16 @@
 
     entries = data || [];
     filteredEntries = entries;
-    if (entries.length > 0) columns = Object.keys(entries[0]);
+    if (entries.length > 0) {
+      columns = Object.keys(entries[0]).filter((col) => col.toLowerCase() !== "password");
+    }
 
     // --- KPIs computed from entries (Option 1: auto-calc) ---
     totalIdeas = entries.length;
 
     // totalUsers (unique created_by) - safe fallback if field missing
     try {
-      const users = new Set(entries.map((i) => i.created_by ?? i.created_by_id ?? i.user_id).filter(Boolean));
+      const users = new Set(entries.map((i) => i.created_by ?? i.created_by_id ?? i.user_id ?? i.email).filter(Boolean));
       totalUsers = users.size;
     } catch (e) {
       totalUsers = 0;
@@ -490,7 +492,8 @@
     font-size: 22px;
     color: #004080;
   }
-  .timeline-card:nth-child(4n)::after { display: none; /* last in row hide arrow */ }
+  .timeline-card:nth-child(4n)::after,
+  .timeline-card:last-child::after { display: none; /* hide arrow on end of row / last card */ }
   .timeline-title { font-weight: 600; color: #003366; margin-bottom: 6px; }
   .timeline-count { color: #555; font-size: 0.95rem; }
 

@@ -197,7 +197,7 @@ gapAnalysis: form.gapAnalysis || null,
     padding: 2rem;
   }
 
-  input, textarea, select {
+  input:not([type="checkbox"]), textarea, select {
     width: 100%;
     padding: 0.9rem;
     margin-bottom: 1.25rem;

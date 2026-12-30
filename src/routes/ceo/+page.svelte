@@ -14,7 +14,7 @@
 </svelte:head>
 
 <style>
-  body {
+  :global(body) {
     background: #e6f0ff;
     margin: 0;
     font-family: 'Poppins', sans-serif;
@@ -40,6 +40,22 @@
     align-items: center;
     gap: 8px;
     margin-bottom: 1rem;
+  }
+
+  .blue-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: #0066ff;
+    flex-shrink: 0;
+  }
+
+  .blue-line {
+    width: 120px;
+    height: 2px;
+    border: none;
+    background-color: #0c1d4e;
+    margin: 0;
   }
 
   .glass-box {

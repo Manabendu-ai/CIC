@@ -33,13 +33,22 @@
 
 <style>
   .card {
-    @apply bg-white p-4 shadow-md rounded-xl mb-4 border border-gray-200;
+    background: #ffffff;
+    padding: 1rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    border-radius: 0.75rem;
+    margin-bottom: 1rem;
+    border: 1px solid #e5e7eb;
   }
   .title {
-    @apply text-lg font-semibold mb-2;
+    font-size: 1.125rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
   }
   .field {
-    @apply text-sm text-gray-700 mb-1;
+    font-size: 0.875rem;
+    color: #374151;
+    margin-bottom: 0.25rem;
   }
 </style>
 
