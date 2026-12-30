@@ -1,4 +1,5 @@
 <script>
+  import arunLogo from './logos/arun.png';
   const rows = [
     [
       {
@@ -15,7 +16,7 @@
       },
       {
         name: "Dr. B V Ravishankar",
-        role: "Director/Prinicpal, CITech",
+        role: "Director/Principal, CITech",
         link: "/princi",
         image: "https://i.ibb.co/Y7CYy7Xr/Whats-App-Image-2025-08-28-at-19-40-16-f1c21c10.jpg"
       },
@@ -36,7 +37,7 @@
       {
         name: "Dr. M Varalatchoumy",
         role: "Head - CIC,  CITech",
-        link: "cichead",
+        link: "/cichead",
         image: "https://engg.cambridge.edu.in/wp-content/uploads/2023/06/536e21ff-2f83-4f7f-8cfb-f3707a562081.jpg"
       }
     ],
@@ -123,7 +124,7 @@
         name: "Mr. Arun Singh",
         role: "Operations Manager, Cambrian Incubation Centre, CITech",
       
-        image: "https://i.ibb.co/B2xmBwjy/arun.png"
+        image: arunLogo
       }
     ]
   ];
@@ -539,15 +540,27 @@
 {#each rows as row}
   <div class="row">
     {#each row as member}
-      <a href={member.link} class="team-box">
-        <div class="image-placeholder">
-          <img src={member.image} alt={member.name} />
+      {#if member.link}
+        <a href={member.link} class="team-box">
+          <div class="image-placeholder">
+            <img src={member.image} alt={member.name} />
+          </div>
+          <div class="content">
+            <h1>{member.name}</h1>
+            <p>{member.role}</p>
+          </div>
+        </a>
+      {:else}
+        <div class="team-box" style="cursor: default;">
+          <div class="image-placeholder">
+            <img src={member.image} alt={member.name} />
+          </div>
+          <div class="content">
+            <h1>{member.name}</h1>
+            <p>{member.role}</p>
+          </div>
         </div>
-        <div class="content">
-          <h1>{member.name}</h1>
-          <p>{member.role}</p>
-        </div>
-      </a>
+      {/if}
     {/each}
   </div>
 {/each}

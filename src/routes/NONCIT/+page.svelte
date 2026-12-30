@@ -157,7 +157,7 @@
 <div class="wrapper">
     <!-- Image Section -->
     <div class="image-container">
-        <img src="/logos/Frame 1 (1).png" alt="Header Image" />
+        <img src="/images/logo.png" alt="Header Image" />
     </div>
 
     <!-- Form Section -->

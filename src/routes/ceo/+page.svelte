@@ -173,7 +173,7 @@
 
   <div class="glass-box fade-in">
     <div class="ceo-image fade-in">
-      <img src="https://engg.cambridge.edu.in/wp-content/uploads/2021/07/ceo-1-788x1024-1.jpg.webp" alt="Chairman Image" />
+      <img src="https://engg.cambridge.edu.in/wp-content/uploads/2021/07/ceo-1-788x1024-1.jpg.webp" alt="CEO Image" />
       <div class="ceo-quote">
         Shri. Nithin Mohan<br />
         Chief Executive Officer,<br> Cambridge Institute of Technology

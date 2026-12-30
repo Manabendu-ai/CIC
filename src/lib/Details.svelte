@@ -1,17 +1,17 @@
 <script>
   const cards = [
     {
-      gif: "images/iot.gif",
+      gif: "/images/iot.gif",
       title: "CHOSS Certified",
       desc: "Recognized Center of Excellence by Cambridge Institute of Technology"
     },
     {
-      gif: "images/devops.gif",
+      gif: "/images/devops.gif",
       title: "MSME Host Institution",
       desc: "Official host institution status from Ministry of MSME, Government of India"
     },
     {
-      gif: "images/aii.gif",
+      gif: "/images/aii.gif",
       title: "IISc Partnership",
       desc: "Strategic collaboration with Indian Institute of Science, Bangalore, India"
     }
@@ -52,7 +52,7 @@
           <li>Industry Collaboration</li>
           <li>Skill Development Workshops</li>
         </ul>
-        <a href="login">Apply Now →</a>
+        <a href="/login">Apply Now →</a>
       </div>
     </div>
 
@@ -67,7 +67,7 @@
           <li>Technology Transfer</li>
           <li>Funding & Investment Support</li>
         </ul>
-        <a href="login">Apply Now →</a>
+        <a href="/login">Apply Now →</a>
       </div>
     </div>
   </div>

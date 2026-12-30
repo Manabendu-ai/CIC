@@ -77,7 +77,12 @@ onMount(async () => {
   }
 
   async function submitForm() {
-    if (!form.confirmSubmission) {
+    if (!user?.email) {
+      error = 'Please sign in before submitting an idea.';
+      return;
+    }
+
+    if (!form.confirm_submission) {
       alert("Please confirm the submission.");
       return;
     }
@@ -101,6 +106,7 @@ gapAnalysis: form.gapAnalysis || null,
   other_category: form.other_category || null, // ✅ FIXED casing
   confirm_submission: form.confirm_submission || false, // ✅ FIXED casing
   name: user.email,
+  email: user.email,
 
   user_type: 'student'
 };
@@ -144,6 +150,7 @@ gapAnalysis: form.gapAnalysis || null,
   }
 
   async function signOut() {
+    sessionStorage.removeItem('userEmail');
     await supabase.auth.signOut();
     goto('/');
   }
@@ -307,9 +314,9 @@ button.submit-btn {
           <select bind:value={form.category}>
             <option value="">Select Category</option>
             <option value="CSE">Computer Science and Engineering</option>
-            <option value="AIML">Mechanical Engineering</option>
+            <option value="AIML">Artificial Intelligence and Machine Learning</option>
             <option value="EEE">Electrical Engineering</option>
-            <option value="MECH">Chemical Engineering</option>
+            <option value="MECH">Mechanical Engineering</option>
             <option value="OTHERS">Others</option>
           </select>
 
@@ -336,12 +343,12 @@ button.submit-btn {
           <input bind:value={form.experimental_data} placeholder="Experimental Data" />
          <div class="file-upload-wrapper">
   <label for="visualizedProduct">Visualized Product:</label>
- 
+  <input id="visualizedProduct" type="text" bind:value={form.visualized_product} placeholder="Product Visual (URL or Notes)" />
 </div>
 
        <div class="confirm-submit-wrapper">
   <div class="checkbox-container">
-    <input type="checkbox" bind:checked={form.confirmSubmission} />
+    <input type="checkbox" bind:checked={form.confirm_submission} />
     <span>I confirm the submission.</span>
   </div>
 
@@ -353,12 +360,6 @@ button.submit-btn {
     <p class="error-text">{error}</p>
   {/if}
 </div>
-
-
-
-          {#if error}
-            <p style="color:red">{error}</p>
-          {/if}
         {/if}
 
         {#if activeSection === 'view'}

@@ -18,13 +18,22 @@
     let ndaScrolledToEnd = false;
     
 
- onMount(async () => {
+ onMount(() => {
   ndaAccepted = false; // reset NDA
 
-  const { data: { session } } = await supabase.auth.getSession();
-  if (session) {
-    goto("/studentsdashboard");
-  }
+  supabase.auth.getSession().then(({ data: { session } }) => {
+    if (session) {
+      goto("/studentsdashboard");
+    }
+  });
+
+  const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+    if (session) {
+      goto("/studentsdashboard");
+    }
+  });
+
+  return () => subscription.unsubscribe();
 });
 
 
@@ -34,7 +43,7 @@
    async function handleSignup() {
   const nameRegex = /^[A-Za-z. ]+$/;
   const phoneRegex = /^[0-9]{10}$/;
-  const passwordRegex = /^(?![!@#$%^&*])[A-Za-z0-9!@#$%^&*]{8}$/;
+  const passwordRegex = /^(?![!@#$%^&*])(?=.*[!@#$%^&*])[A-Za-z0-9!@#$%^&*]{8}$/;
 
   if (!nameRegex.test(Name)) {
     alert("❌ Name should contain only letters, spaces, or dots.");
@@ -47,7 +56,7 @@
   }
 
   if (!passwordRegex.test(password)) {
-    alert("❌ Password must be 8 characters and cannot start with a special character.");
+    alert("❌ Password must be 8 characters, include one special character, and cannot start with a special character.");
     return;
   }
 
@@ -67,7 +76,7 @@
   }
 
   // ✅ Use Supabase Auth signup instead of table insert
-  const { data, error } = await supabase.auth.signUp({
+  const { error } = await supabase.auth.signUp({
     email: Email,
     password: password,
     options: {
@@ -76,7 +85,7 @@
         phone: phone,
         college: college
       },
-      emailRedirectTo: "https://cambrian-sparkzone.com/studentsdashboard" // redirect after confirmation
+      emailRedirectTo: `${window.location.origin}/studentsdashboard`
     }
   });
 
@@ -87,7 +96,6 @@
   }
 
   alert("✅ Signed up successfully! Please check your email to confirm.");
-  goto("/studentsdashboard");
 }
 
 
@@ -96,7 +104,7 @@
   const { error } = await supabase.auth.signInWithOAuth({
     provider: "google",
     options: {
-      redirectTo: "https://cambrian-sparkzone.com/studentsdashboard",
+      redirectTo: `${window.location.origin}/studentsdashboard`,
     },
   });
 
@@ -104,13 +112,6 @@
     console.error("Error signing in:", error.message);
   }
 }
-
-
-   supabase.auth.onAuthStateChange(async (event, session) => {
-  if (session) {
-    goto("/studentsdashboard");
-  }
-});
 
 
     function redirectToRegister() {

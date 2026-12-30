@@ -17,7 +17,7 @@
   onMount(async () => {
     const { data, error } = await supabase
       .from("design_ideas")
-      .select("id, idea_title, category, idea_description")
+      .select("id, idea_title, title, category, idea_description, description")
       .order("created_at", { ascending: false });
 
     if (error) console.error("Error fetching data:", error);
@@ -36,16 +36,18 @@
       suggestions = [];
       return;
     }
-    filteredEntries = entries.filter(
-      (entry) =>
-        entry.id.toString().includes(searchQuery) ||
-        (entry.idea_title && entry.idea_title.toLowerCase().includes(searchQuery))
-    );
+    filteredEntries = entries.filter((entry) => {
+      const displayTitle = (entry.idea_title || entry.title || "").toLowerCase();
+      return (
+        String(entry.id ?? "").includes(searchQuery) ||
+        displayTitle.includes(searchQuery)
+      );
+    });
     suggestions = filteredEntries.slice(0, 5);
   }
 
   function selectSuggestion(suggestion) {
-    searchQuery = suggestion.idea_title;
+    searchQuery = suggestion.idea_title || suggestion.title || "";
     filteredEntries = [suggestion];
     suggestions = [];
   }
@@ -322,7 +324,7 @@
         <div class="suggestions">
           {#each suggestions as s}
             <div on:click={() => selectSuggestion(s)}>
-              #{s.id} — {s.idea_title}
+              #{s.id} — {s.idea_title || s.title || "Untitled"}
             </div>
           {/each}
         </div>
@@ -349,9 +351,9 @@
           {#each filteredEntries as entry}
             <tr on:click={() => openDetails(entry.id)}>
               <td>{entry.id}</td>
-              <td>{entry.idea_title || "Untitled"}</td>
+              <td>{entry.idea_title || entry.title || "Untitled"}</td>
               <td>{entry.category}</td>
-              <td>{entry.idea_description}</td>
+              <td>{entry.idea_description || entry.description || ""}</td>
             </tr>
           {/each}
         </tbody>

@@ -361,12 +361,12 @@
     <ul>
       <li><a href="/">Home</a></li>
       <li><a href="/about">About us</a></li>
-      <li><a href="/calendar">Calendar of Events</a></li>
+      <li><a href="/events">Calendar of Events</a></li>
       <li><a href="/advisory">Advisory Committee</a></li>
       <li><a href="/facilities">Facilities</a></li>
       <li><a href="/login">Register/Login</a></li>
       <li><a href="/beneficiaries">Beneficiaries</a></li>
-      <li><a href="/gallery">Gallery</a></li>
+      <li><a href="https://engg.cambridge.edu.in/photo-gallery/">Gallery</a></li>
       <li><a href="/contact">Contact Us</a></li>
     </ul>
   </div>

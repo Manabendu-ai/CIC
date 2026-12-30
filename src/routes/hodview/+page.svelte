@@ -36,7 +36,7 @@
         send_to,
         comment,
         created_at,
-        design_ideas ( title, description, category )
+        design_ideas ( idea_title, idea_description, title, description, category )
       `)
       .eq('send_to', selectedHOD)
       .order('created_at', { ascending: false });
@@ -147,7 +147,16 @@
   {:else}
     <!-- Show Table -->
     <div class="table-container">
-      <h2>{selectedHOD} - Assigned Ideas</h2>
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:1rem;">
+        <h2 style="margin:0;">{selectedHOD} - Assigned Ideas</h2>
+        <div style="display:flex; gap:0.5rem;">
+          <button on:click={() => { selectedHOD = ''; hodEntries = []; }}>Change Department</button>
+          <button on:click={() => { loggedIn = false; selectedHOD = ''; hodEntries = []; username = ''; password = ''; }}>Logout</button>
+        </div>
+      </div>
+      {#if hodEntries.length === 0}
+        <p>No ideas assigned to {selectedHOD} yet.</p>
+      {:else}
       <table>
         <thead>
           <tr>
@@ -161,9 +170,9 @@
         <tbody>
           {#each hodEntries as entry}
             <tr>
-              <td>{entry.design_ideas?.title || 'No Title'}</td>
-              <td>{entry.design_ideas?.description}</td>
-              <td>{entry.design_ideas?.category}</td>
+              <td>{entry.design_ideas?.idea_title || entry.design_ideas?.title || 'No Title'}</td>
+              <td>{entry.design_ideas?.idea_description || entry.design_ideas?.description || ''}</td>
+              <td>{entry.design_ideas?.category || ''}</td>
               <td>
                 <input type="text" bind:value={entry.comment} />
               </td>
@@ -174,6 +183,7 @@
           {/each}
         </tbody>
       </table>
+      {/if}
     </div>
   {/if}
 {/if}

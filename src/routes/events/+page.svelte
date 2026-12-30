@@ -52,9 +52,27 @@
     }
   }
 
+  function prevMonth() {
+    if (currentMonth === 0) {
+      currentMonth = 11;
+      currentYear -= 1;
+    } else {
+      currentMonth -= 1;
+    }
+  }
+
+  function nextMonth() {
+    if (currentMonth === 11) {
+      currentMonth = 0;
+      currentYear += 1;
+    } else {
+      currentMonth += 1;
+    }
+  }
+
   $: calendarPairs = [0, 1].map(offset => {
     const newMonth = currentMonth + offset;
-    const monthIndex = newMonth % 12;
+    const monthIndex = ((newMonth % 12) + 12) % 12;
     const yearOffset = Math.floor(newMonth / 12);
     const year = currentYear + yearOffset;
     const calendar = generateCalendar(monthIndex, year);
@@ -227,9 +245,9 @@
 
 <div class="calendar-container">
   <div class="month-header">
-    <div class="arrows" on:click={() => currentMonth--}>&larr;</div>
-    <h2>{getMonthName(currentMonth)} & {getMonthName((currentMonth + 1) % 12)} {currentYear}</h2>
-    <div class="arrows" on:click={() => currentMonth++}>&rarr;</div>
+    <div class="arrows" on:click={prevMonth}>&larr;</div>
+    <h2>{getMonthName(calendarPairs[0].monthIndex)} {calendarPairs[0].year} & {getMonthName(calendarPairs[1].monthIndex)} {calendarPairs[1].year}</h2>
+    <div class="arrows" on:click={nextMonth}>&rarr;</div>
     <div class="rca-label"><div class="rca-dot"></div> Root Cause Analysis</div>
   </div>
 

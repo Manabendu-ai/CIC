@@ -63,7 +63,7 @@
   }
 
   async function submitForm() {
-    if (!form.confirmSubmission) {
+    if (!form.confirm_submission) {
       alert("Please confirm the submission.");
       return;
     }
@@ -130,6 +130,7 @@ gapAnalysis: form.gapAnalysis || null,
   }
 
   async function signOut() {
+    sessionStorage.removeItem('userEmail');
     await supabase.auth.signOut();
     goto('/');
   }
@@ -245,9 +246,9 @@ gapAnalysis: form.gapAnalysis || null,
           <select bind:value={form.category}>
             <option value="">Select Category</option>
             <option value="CSE">Computer Science and Engineering</option>
-            <option value="AIML">Mechanical Engineering</option>
+            <option value="AIML">Artificial Intelligence and Machine Learning</option>
             <option value="EEE">Electrical Engineering</option>
-            <option value="MECH">Chemical Engineering</option>
+            <option value="MECH">Mechanical Engineering</option>
             <option value="OTHERS">Others</option>
           </select>
 
@@ -275,7 +276,7 @@ gapAnalysis: form.gapAnalysis || null,
           <input bind:value={form.visualized_product} placeholder="Visualized Product (URL or Notes)" />
 
           <label class="flex items-center mb-4">
-            <input type="checkbox" bind:checked={form.confirmSubmission} class="mr-2" />
+            <input type="checkbox" bind:checked={form.confirm_submission} class="mr-2" />
             I confirm the submission.
           </label>
 

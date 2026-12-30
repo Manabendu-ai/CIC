@@ -226,7 +226,7 @@
       <a href="/">Home</a>
       <a href="/about">About Us</a>
       <a href="/events">Calendar of Events</a>
-      <a href="/projects">Post Your Design Challenges</a>
+      <a href="/login">Post Your Design Challenges</a>
       <a href="https://engg.cambridge.edu.in/photo-gallery/">Gallery</a>
       <a href="/contact">Contact us</a>
     </div>
@@ -234,6 +234,6 @@
 
   <!-- Bottom Text -->
   <div class="footer-bottom">
-    © 2025 Cambrian Innovation and Incubation Center. All rights reserved.
+    © 2026 Cambrian Innovation and Incubation Center. All rights reserved.
   </div>
 </footer>

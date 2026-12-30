@@ -15,13 +15,13 @@
     {
       title: "Seminar Halls",
       image: "https://i.ibb.co/PZ9gVQV1/20241017-150016-1.jpg",
-      description: "We have 2 Seminar halls with Modern space for hosting seminars.",
+      description: "We have 2 Seminar halls with modern space for hosting seminars.",
       link: "/seminar1"
     },
     {
       title: "Gym",
       image: "https://engg.cambridge.edu.in/wp-content/uploads/2023/06/DSC_0548-1-2048x1361.jpg",
-      description: "Acoustically treated Gym for high-impact interactions.",
+      description: "Well-equipped campus fitness center for students and staff.",
       link: "/gym"
     },
     {
