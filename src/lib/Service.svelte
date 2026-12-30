@@ -1,17 +1,17 @@
 <script>
   const servicesTop = [
     {
-      gif: 'images/ai.gif',
+      gif: '/images/ai.gif',
       title: '16+',
       description: 'Industry partners have collaborated with us'
     },
     {
-      gif: 'images/iot.gif',
+      gif: '/images/iot.gif',
       title: '500+',
       description: 'Unique patents have been granted to our institution'
     },
     {
-      gif: 'images/devops.gif',
+      gif: '/images/devops.gif',
       title: '99%',
       description: "Success rate to all our projects posted by industry partners"
     }
@@ -19,14 +19,14 @@
 
   const servicesBottom = [
     {
-      gif: 'images/startup.gif',
+      gif: '/images/startup.gif',
       title: 'Industry Innovation',
       description: 'Transform your problem statement into a Feasible Solution'
     },
     {
-      gif: 'images/funding.gif',
+      gif: '/images/funding.gif',
       title: 'Research Partnership',
-      description: 'Access cutting edge research and development facilties'
+      description: 'Access cutting edge research and development facilities'
     }
   ];
 </script>

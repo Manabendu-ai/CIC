@@ -5,7 +5,7 @@
       name: "Shri. Srinivas M. Jamkhandi",
       designation: "Former Director-MoMSME, GoI",
       image: "https://i.ibb.co/4wvg2LQs/11111111.jpg",
-      link: "https://cambrian-sparkzone.com/srini"
+      link: "/srini"
     },
     {
       name: "Shri. B S Srinivasan",
@@ -43,7 +43,7 @@
       name: "Dr Selva Kumar . S",
       designation: "Chairman - TMTP",
       image: "https://i.ibb.co/Dfypm43L/images.jpg",
-      link: "https://starofmysore.com/wp-content/uploads/2023/06/news-6-1-Dr-S-Selvakumar.jpg"
+      link: "http://tmtp.in/about-us/board-of-directors"
     },
 
      {

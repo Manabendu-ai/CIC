@@ -31,7 +31,9 @@
       .select('*')
       .order('created_at', { ascending: false });
 
-    if (!error && data) {
+    if (error) {
+      console.error('Failed to load entries:', error);
+    } else if (data) {
       allEntries = data;
 
       studentEntries = allEntries
@@ -46,26 +48,28 @@
 
   async function handleSend(entryId, sendTo, comment) {
     if (!sendTo) {
-      alert(" Please select a HOD before sending.");
+      alert("Please select a HOD before sending.");
       return;
     }
 
+    const safeComment = comment || "";
     const { error } = await supabase
       .from('design_idea_forwards')
       .insert([
         {
           idea_id: entryId,
           send_to: sendTo,
-          comment: comment || ""
+          comment: safeComment
         }
       ]);
 
     if (error) {
       console.error(error);
-      alert("    Failed to send: " + error.message);
+      alert("Failed to send: " + error.message);
     } else {
-     alert(`Entry ${entryId} successfully sent to ${sendTo} with comment: "${comment}"`);
-
+      alert(`Entry ${entryId} successfully sent to ${sendTo}${safeComment ? ` with comment: "${safeComment}"` : ""}`);
+      studentEntries = studentEntries.map(e => e.id === entryId ? { ...e, sendTo: '', comment: '' } : e);
+      industryEntries = industryEntries.map(e => e.id === entryId ? { ...e, sendTo: '', comment: '' } : e);
     }
   }
 

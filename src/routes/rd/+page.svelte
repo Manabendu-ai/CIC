@@ -102,7 +102,7 @@
   <div bind:this={sectionRef} class="container {visible ? 'fade-in' : ''}">
     <h1 class="text">Research and Development Partnership</h1>
     <p>
-      A partnership between learned academia and industry is designed to establish a professional platform to enable impactful
+      A partnership between learned academia and industry is designed to establish a professional platform to enable impactful innovation.
       Research and Development (R&D) serves as the backbone of technological advancement and societal progress. It fosters a culture of inquiry, experimentation, and continuous improvement, empowering institutions and industries to stay ahead in a rapidly evolving global landscape. By integrating theoretical frameworks with practical applications, R&D initiatives drive the creation of cutting-edge products, improved processes, and transformative solutions. Whether through academic research labs, corporate innovation centers, or public-private partnerships, the focus remains on generating knowledge, solving real-world problems, and enhancing economic and social outcomes. Sustained investment in R&D not only leads to technological breakthroughs but also cultivates a skilled workforce and a robust innovation ecosystem.
     </p>
   </div>

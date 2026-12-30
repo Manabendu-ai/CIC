@@ -3,12 +3,11 @@
 </script>
 
 <style>
-  body {
+  :global(body) {
     margin: 0;
     padding: 0;
     font-family: 'Poppins', sans-serif;
-    background: url('/your-background.jpg') no-repeat center center fixed;
-    background-size: cover;
+    background: linear-gradient(135deg, #f4f7fb 0%, #e9eef8 100%);
     overflow-x: hidden;
   }
 
@@ -335,22 +334,22 @@
 
       <!-- Left side team -->
       <div class="side-boxes">
-        <div class="box-hod"><a href="/web-admin">Web Administrator</a></div>
-        <div class="box-hod"><a href="/ops-manager">Operations Manager</a></div>
+        <div class="box-hod">Web Administrator</div>
+        <div class="box-hod">Operations Manager</div>
       </div>
       <div class="side-arrow"><div class="arrow-right"></div></div>
 
       <!-- Right side team -->
       <div class="right-boxes">
-        <div class="box-hod"><a href="/advisor">Advisior-Innovation</a></div>
+        <div class="box-hod"><a href="/srini">Advisor-Innovation</a></div>
         <div class="arrow-up"></div>
         <div class="arrow-down"></div>
-        <div class="box-hod"><a href="/msme-associates">MSME/Industry Associates</a></div>
+        <div class="box-hod">MSME/Industry Associates</div>
       </div>
       <div class="right-arrow"><div class="arrow-left"></div></div>
 
       <div class="flow-diagram">
-        <div class="box-hod"><a>All Hods</a></div>
+        <div class="box-hod">All HODs</div>
         <div class="arrow-up"></div>
         <div class="box-hod"><a href="/cichead">Head - CIC</a></div>
         <div class="arrow-up"></div>

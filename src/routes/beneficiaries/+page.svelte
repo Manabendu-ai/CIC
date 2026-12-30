@@ -65,7 +65,7 @@
       href: 'https://www.persapien.com'
     },
     {
-      src: 'images/logo.png',
+      src: '/images/logo.png',
       alt: 'NASSCOM',
       label: 'Sanarys Pvt Ltd.',
       href: 'https://www.sanarys.com/wp-content/uploads/2016/11/logo.png'
@@ -109,7 +109,7 @@
     {
       src: 'https://www.tranetechnologies.com/content/dam/cs-corporate/images/logos/logo-TT.svg',
       alt: 'Logo 5',
-      label: 'Trane Technology	',
+      label: 'Trane Technologies',
       href: 'https://www.tranetechnologies.com'
     },
     {
@@ -121,7 +121,7 @@
     {
       src: 'https://www.synopsys.com/content/experience-fragments/synopsys/en-us/global/eda/topnav/master/_jcr_content/root/topnav_copy.coreimg.svg/1706807034006/synopsys-logo-color.svg',
       alt: 'Make in India',
-      label: 'Synopsis ',
+      label: 'Synopsys',
       href: 'https://www.synopsys.com/'
     },
     {

@@ -1,5 +1,5 @@
 <script>
-  import { onMount } from "svelte";
+  import { onMount, onDestroy } from "svelte";
   import { supabase } from "$lib/supabase";
   import Chart from "chart.js/auto";
 
@@ -150,16 +150,18 @@
       suggestions = [];
       return;
     }
-    filteredEntries = entries.filter(
-      (entry) =>
-        entry.id.toString().includes(searchQuery) ||
-        (entry.idea_title && entry.idea_title.toLowerCase().includes(searchQuery))
-    );
+    filteredEntries = entries.filter((entry) => {
+      const displayTitle = (entry.idea_title || entry.title || "").toLowerCase();
+      return (
+        String(entry.id ?? "").includes(searchQuery) ||
+        displayTitle.includes(searchQuery)
+      );
+    });
     suggestions = filteredEntries.slice(0, 5);
   }
 
   function selectSuggestion(suggestion) {
-    searchQuery = suggestion.idea_title;
+    searchQuery = suggestion.idea_title || suggestion.title || "";
     filteredEntries = [suggestion];
     suggestions = [];
   }
@@ -188,6 +190,10 @@
     });
     charts = [];
   }
+
+  onDestroy(() => {
+    destroyCharts();
+  });
 
   function initCharts() {
     destroyCharts();
@@ -571,7 +577,7 @@
       {#if suggestions.length > 0}
         <div class="suggestions">
           {#each suggestions as s}
-            <div on:click={() => selectSuggestion(s)}>#{s.id} — {s.idea_title}</div>
+            <div on:click={() => selectSuggestion(s)}>#{s.id} — {s.idea_title || s.title || "Untitled"}</div>
           {/each}
         </div>
       {/if}
