@@ -370,7 +370,7 @@
         </div>
 
         <div class="details">
-          {#each Object.entries(selectedEntry) as [key, value]}
+          {#each Object.entries(selectedEntry).filter(([key]) => key.toLowerCase() !== "password") as [key, value]}
             <p><strong>{key}:</strong> {value ?? "—"}</p>
           {/each}
         </div>

@@ -181,7 +181,7 @@
     padding: 2rem;
   }
 
-  input,
+  input:not([type="checkbox"]),
   textarea,
   select {
     width: 100%;

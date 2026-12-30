@@ -7,6 +7,7 @@
   let industryEntries = [];
   let activeTab = 'students';
   let expanded = {}; // track expanded state per field per entry
+  let fetchError = '';
 
   const hodList = [
     "Mech HOD",
@@ -33,6 +34,7 @@
 
     if (error) {
       console.error('Failed to load entries:', error);
+      fetchError = error.message || 'Failed to load entries from Supabase.';
     } else if (data) {
       allEntries = data;
 
@@ -121,7 +123,7 @@
 
  .table-container {
   width: 100%;
-  overflow-x: hidden;
+  overflow-x: auto;
   padding: 0.5rem;
 }
 
@@ -227,6 +229,12 @@ th, td {
     }
   }
 </style>
+
+{#if fetchError}
+  <div style="max-width:900px; margin:1rem auto; padding:0.75rem 1rem; background:#fef2f2; color:#991b1b; border:1px solid #fecaca; border-radius:8px; text-align:center;">
+    Failed to load entries from Supabase: {fetchError}
+  </div>
+{/if}
 
 <!-- Toggle Section -->
 <div class="toggle-buttons">

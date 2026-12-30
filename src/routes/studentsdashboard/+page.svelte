@@ -300,7 +300,7 @@ button.submit-btn {
 <div class="layout">
   <div class="sidebar">
     <button on:click={() => activeSection = 'submit'}>Submit Idea</button>
-    <button on:click={() => activeSection = 'view'}>View Submissions</button>
+    <button on:click={() => { activeSection = 'view'; if (user?.email) fetchSubmissions(); }}>View Submissions</button>
     <button on:click={signOut}>Logout</button>
   </div>
 

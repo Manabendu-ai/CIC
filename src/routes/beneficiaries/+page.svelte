@@ -60,83 +60,76 @@
   const logos = [
     {
       src: 'https://yt3.googleusercontent.com/ytc/AIdro_k25WdDTqLECJsyXGUUGr5DEN8b0FkoY_DH7rMCHWmbvQ=s160-c-k-c0x00ffffff-no-rj',
-      alt: 'LTI',
+      alt: 'Persapien Innovation per life',
       label: 'Persapien Innovation per life',
       href: 'https://www.persapien.com'
     },
     {
       src: '/images/logo.png',
-      alt: 'NASSCOM',
+      alt: 'Sanarys Pvt Ltd.',
       label: 'Sanarys Pvt Ltd.',
-      href: 'https://www.sanarys.com/wp-content/uploads/2016/11/logo.png'
+      href: 'https://www.sanarys.com/'
     },
     {
       src: 'https://static.wixstatic.com/media/042ffa_c8d0f4597e204291ba8d733418f29039~mv2.png/v1/fill/w_111,h_111,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Untitled%20design.png',
-      alt: 'Deloitte',
-      label: 'Banashree Renewable Energy ',
+      alt: 'Banashree Renewable Energy',
+      label: 'Banashree Renewable Energy',
       href: 'https://banashreesystems.com'
     },
     {
       src: 'https://www.sportskpi.com/wp-content/uploads/2019/01/cropped-Sports-KPI-sun-board-1-3-300x50.png',
-      alt: 'TCS',
+      alt: 'Sportskpi',
       label: 'Sportskpi',
       href: 'https://www.sportskpi.com/'
     },
     {
       src: 'https://static.wixstatic.com/media/f51316_4cce72566b71423cb7925545f11f01ad~mv2.png',
-      alt: 'Logo 1',
+      alt: 'Galactic 3D',
       label: 'Galactic 3D',
       href: 'https://www.galactic-3d.com/'
     },
     {
       src: 'https://cdn.prod.website-files.com/64a7fb90b8691fe80e27ab72/64f749855d8950c6ec77d89a_Primary%20Logo%20W%3Abg.svg',
-      alt: 'Samsung',
-      label: 'Okulo Aerospace Private Limited ',
+      alt: 'Okulo Aerospace Private Limited',
+      label: 'Okulo Aerospace Private Limited',
       href: 'https://www.okuloaerospace.com/'
     },
     {
       src: 'https://yt3.googleusercontent.com/ulp6_QBF2777NeGb_BEX5S8PTY_CNw46tE2ec37dDU7ApaHKEmMiyjzw24x_ynqNOXI5fOjU=s160-c-k-c0x00ffffff-no-rj',
-      alt: 'Logo 3',
+      alt: 'EOS',
       label: 'EOS',
       href: 'https://www.eos.info/'
     },
     {
       src: 'https://dynamic.placementindia.com/recruiter_comp_logo/767881_20181001105507.jpg',
-      alt: 'Logo 4',
+      alt: 'Avian Aerospace',
       label: 'Avian Aerospace',
       href: 'https://example.com/4'
     },
     {
       src: 'https://www.tranetechnologies.com/content/dam/cs-corporate/images/logos/logo-TT.svg',
-      alt: 'Logo 5',
+      alt: 'Trane Technologies',
       label: 'Trane Technologies',
       href: 'https://www.tranetechnologies.com'
     },
     {
       src: 'https://cdn.codeground.org/nsr/images/layout/logo-sr.png',
-      alt: 'Startup India',
-      label: 'Samsung ',
+      alt: 'Samsung',
+      label: 'Samsung',
       href: 'https://research.samsung.com/sri-b'
     },
     {
       src: 'https://www.synopsys.com/content/experience-fragments/synopsys/en-us/global/eda/topnav/master/_jcr_content/root/topnav_copy.coreimg.svg/1706807034006/synopsys-logo-color.svg',
-      alt: 'Make in India',
+      alt: 'Synopsys',
       label: 'Synopsys',
       href: 'https://www.synopsys.com/'
     },
     {
-      src: 'https://static.wixstatic.com/media/f51316_4cce72566b71423cb7925545f11f01ad~mv2.png/v1/crop/x_0,y_28,w_4266,h_3824/fill/w_81,h_72,fp_0.50_0.50,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/G3D%20H-%20LOGO.png',
-      alt: 'CII',
-      label: 'Galactic 3D',
-      href: 'https://www.galactic-3d.com/'
-    },
-    {
       src: 'https://wipro-3d.com/images/Wipro-Water%20Logo-new-svg.svg',
-      alt: 'FICCI',
+      alt: 'Wipro 3D',
       label: 'Wipro 3D',
       href: 'https://wipro-3d.com/'
     }
-   
   ];
 </script>
 
@@ -350,7 +343,7 @@
     <div class="modal-content">
       <button class="back-btn" on:click={closeModal}>Back</button>
       <h2>{selectedStartup.title}</h2>
-      <iframe src={selectedStartup.document}></iframe>
+      <iframe src={selectedStartup.document} title="{selectedStartup.title} document"></iframe>
     </div>
   </div>
 {/if}

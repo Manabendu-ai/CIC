@@ -1,6 +1,5 @@
 <script>
     import { goto } from "$app/navigation";
-    import { fade, fly } from "svelte/transition";
 
     let name = "";
     let phone = "";
