@@ -125,11 +125,4 @@
       {/each}
     </div>
   
-    <div class="description">
-      <p>
-      Point of Contact<br />
-      Name: Mr.Arun Singh <br>
-      Contact number: +91 95355 17571
-    </p>
-    </div>
   </div>

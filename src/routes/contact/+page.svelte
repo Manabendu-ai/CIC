@@ -190,9 +190,7 @@ Description: ${description}
     <!-- Left Card -->
     <div class="card left">
       <h3>Contact Us</h3>
-      <p><strong>Mr. Arun Singh</strong></p>
       <p>📧 choss@cambridge.edu.in</p>
-      <p>📞 +91 95355 17571</p>
 
       <h3 style="margin-top: 2rem;">Visit Us</h3>
       <p>Chikkabasavanapura, Krishnarajapuram</p>

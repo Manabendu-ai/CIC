@@ -1,5 +1,4 @@
 <script>
-  import arunLogo from './logos/arun.png';
   const rows = [
     [
       {
@@ -119,12 +118,6 @@
         role: "Web Administrator, Cambrian Incubation Centre, CITech",
        
         image: "https://i.postimg.cc/g2L1bDMC/DSC-092898.jpg"
-      },
-      {
-        name: "Mr. Arun Singh",
-        role: "Operations Manager, Cambrian Incubation Centre, CITech",
-      
-        image: arunLogo
       }
     ]
   ];
